@@ -1,0 +1,96 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id                String       @id @default(cuid())
+  companyName       String
+  email             String
+  country           String
+  sector            String?
+  notes             String?
+  wantsPsraFollowup Boolean      @default(false)
+  createdAt         DateTime     @default(now())
+  assessments       Assessment[]
+
+  @@index([email])
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TradeFlow {
+  EXPORT
+  IMPORT
+  BOTH
+}
+
+enum CbamIndicator {
+  YES
+  NO
+  UNKNOWN
+}
+
+model Assessment {
+  id                    String         @id @default(cuid())
+  leadId                String
+  lead                  Lead           @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  riskScore             Int            @default(0) // 0-100
+  riskLevel             RiskLevel      @default(LOW)
+  riskExplanation       String?
+  productDescription    String
+  hsCode                String?
+  hsCodeKnown           Boolean        @default(false)
+  tradeFlow             TradeFlow
+  originCountries       String[] // Array of country codes/names
+  destinationCountries  String[] // Array of country codes/names
+  materials             String? // Free text
+  cbamIndicator         CbamIndicator  @default(UNKNOWN)
+  annualValueEstimate   Decimal?       @db.Decimal(15, 2)
+  createdAt             DateTime       @default(now())
+  chatMessages          ChatMessage[]
+
+  @@index([leadId])
+  @@index([riskLevel])
+}
+
+model ChecklistItem {
+  id          String    @id @default(cuid())
+  riskLevel   RiskLevel
+  title       String
+  description String    @db.Text
+  sortOrder   Int       @default(0)
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([riskLevel, active, sortOrder])
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+model ChatMessage {
+  id           String      @id @default(cuid())
+  assessmentId String
+  assessment   Assessment  @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  role         MessageRole
+  content      String      @db.Text
+  createdAt    DateTime    @default(now())
+
+  @@index([assessmentId, createdAt])
+}

@@ -1,0 +1,34 @@
+
+> sevensa-compliance-coach-lite@0.1.0 build /home/ubuntu/sevensa-compliance-coach-lite
+> next build
+
+   ▲ Next.js 16.0.7 (Turbopack)
+   - Environments: .env
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 3.6s
+   Running TypeScript ...
+   Collecting page data using 5 workers ...
+   Generating static pages using 5 workers (0/10) ...
+   Generating static pages using 5 workers (2/10) 
+   Generating static pages using 5 workers (4/10) 
+   Generating static pages using 5 workers (7/10) 
+ ✓ Generating static pages using 5 workers (10/10) in 734.7ms
+   Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin/checklist
+├ ƒ /api/admin/checklist
+├ ƒ /api/assessment/[id]
+├ ƒ /api/chat
+├ ƒ /api/scan
+├ ƒ /api/send-summary
+├ ƒ /results/[id]
+└ ○ /scan
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
